@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本刀剑神社迅速检索指南 | Katana & Shrine Directory</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Noto+Serif+JP:wght@300;400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-paper: #F4F0EA;
+            --bg-card: #FAF8F5;
+            --vermilion: #C82A2A;
+            --vermilion-soft: rgba(200, 42, 42, 0.08);
+            --vermilion-hover: #A81E1E;
+            --ink-black: #1A1A1A;
+            --text-dark: #2B2927;
+            --text-muted: #726E67;
+            --border-color: #E2DDD5;
+            --border-dark: #333333;
+            --font-serif: 'Cinzel', 'Noto Serif JP', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-sans: 'Poppins', 'Noto Serif JP', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* HEADER & HERO SECTION */
+        header {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 4rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(244,240,234,0.4) 0%, rgba(244,240,234,0.9) 100%),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 600"><path fill="%23dcd6cb" opacity="0.3" d="M350,150 L450,150 L450,170 L350,170 Z M330,170 L470,170 L470,190 L330,190 Z M370,190 L370,350 L390,350 L390,190 Z M410,190 L410,350 L430,350 L430,190 Z"/></svg>');
+            background-size: cover;
+            background-position: center top;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--ink-black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-title span.red-accent {
+            color: var(--vermilion);
+            font-family: var(--font-script);
+            font-size: 2rem;
+            font-weight: normal;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-script {
+            font-family: var(--font-script);
+            color: var(--vermilion);
+            font-size: 2.8rem;
+            line-height: 1;
+            margin-bottom: -15px;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--ink-black);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            border-left: 3px solid var(--vermilion);
+            padding-left: 15px;
+        }
+
+        /* Reference Image Right Side Micro-List Style */
+        .hero-right-list {
+            font-family: var(--font-serif);
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: right;
+            border-right: 2px solid var(--border-color);
+            padding-right: 20px;
+        }
+
+        .hero-right-list li {
+            list-style: none;
+            transition: color 0.3s;
+        }
+
+        .hero-right-list li.highlight {
+            color: var(--vermilion);
+            font-weight: bold;
+        }
+
+        /* Torii Gate Silhouette Central Illustration */
+        .torii-illustration {
+            position: absolute;
+            top: 20%;
+            left: 45%;
+            transform: translateX(-50%);
+            opacity: 0.12;
+            width: 320px;
+            pointer-events: none;
+        }
+
+        /* SEARCH & FILTER SECTION */
+        .search-container {
+            max-width: 1200px;
+            margin: -3rem auto 3rem auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box-wrapper {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input-group {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--vermilion);
+            font-size: 1.1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            background: #FFF;
+            border: 1px solid var(--border-color);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--ink-black);
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--vermilion);
+            box-shadow: 0 0 0 3px rgba(200, 42, 42, 0.1);
+        }
+
+        .filter-tags-title {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            padding: 6px 14px;
+            background: #EFECE6;
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .pill:hover, .pill.active {
+            background: var(--vermilion);
+            color: #FFF;
+            border-color: var(--vermilion);
+        }
+
+        /* WATERMARK SECTION STYLE (Reference Image Large Blurred Japanese Text) */
+        .section-watermark-wrap {
+            position: relative;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .watermark-bg {
+            position: absolute;
+            top: 50px;
+            left: -20px;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 12rem;
+            font-weight: 900;
+            color: var(--vermilion);
+            opacity: 0.04;
+            letter-spacing: 20px;
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        /* GRID CARDS SECTION */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--ink-black);
+            padding-bottom: 10px;
+        }
+
+        .results-count {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+
+        .results-count span {
+            color: var(--vermilion);
+            font-family: var(--font-script);
+            font-size: 2.2rem;
+            margin-left: 8px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 5rem;
+        }
+
+        .shrine-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .shrine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border-color: var(--vermilion);
+        }
+
+        .card-number-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--vermilion);
+            color: #FFF;
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-weight: bold;
+            padding: 4px 12px;
+        }
+
+        .card-region-tag {
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--vermilion);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ink-black);
+            margin-bottom: 12px;
+            white-space: pre-line;
+            line-height: 1.3;
+        }
+
+        .sword-tags-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 1.2rem;
+        }
+
+        .sword-badge {
+            background: var(--vermilion-soft);
+            color: var(--vermilion);
+            border: 1px solid rgba(200, 42, 42, 0.2);
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            font-weight: 500;
+        }
+
+        .card-info-list {
+            list-style: none;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 10px;
+        }
+
+        .card-info-list li {
+            margin-bottom: 6px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .card-info-list i {
+            color: var(--vermilion);
+            margin-top: 4px;
+            font-size: 0.85rem;
+            width: 14px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--ink-black);
+            color: #FFF;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--vermilion);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background: #EFECE6;
+            border-color: var(--ink-black);
+        }
+
+        /* DARK FOOTER SECTION (Reference Image Bottom Dark Theme) */
+        footer {
+            background: #111111;
+            color: #E0E0E0;
+            padding: 4rem 4rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 3px solid var(--vermilion);
+        }
+
+        .footer-bg-kanji {
+            position: absolute;
+            bottom: -30px;
+            right: 5%;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 15rem;
+            font-weight: 900;
+            color: #1A1A1A;
+            letter-spacing: 10px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-brand h2 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: #FFF;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand p {
+            color: #888;
+            font-size: 0.9rem;
+            max-width: 400px;
+        }
+
+        .footer-cta {
+            margin-top: 1.5rem;
+        }
+
+        .red-circle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--vermilion);
+            color: #FFF;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .red-circle-btn:hover {
+            background: var(--vermilion-hover);
+        }
+
+        .footer-links h4 {
+            font-family: var(--font-serif);
+            color: #FFF;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #AAA;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--vermilion);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #666;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* MODAL POPUP */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--vermilion);
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--ink-black);
+            margin-bottom: 0.5rem;
+            white-space: pre-line;
+        }
+
+        .modal-meta {
+            color: var(--vermilion);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section {
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-section-title {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            color: var(--ink-black);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .modal-section p {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            white-space: pre-line;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            header { padding: 1.5rem 1.5rem; }
+            .hero-layout { grid-template-columns: 1fr; }
+            .hero-right-list { display: none; }
+            .hero-title { font-size: 2.8rem; }
+            .search-container { margin-top: -1rem; padding: 1.2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            footer { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO HEADER -->
+    <header>
+        <div class="nav-bar">
+            <div class="logo-title">
+                刀剣<span class="red-accent">巡礼</span>神社
+            </div>
+            <div style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);">
+                Japanese Sword Shrine Directory
+            </div>
+        </div>
+
+        <div class="hero-layout">
+            <div class="hero-left">
+                <div class="hero-script">Sacred Blades & Shrines</div>
+                <h1 class="hero-title">KATANA &<br>SHRINE<br>GUIDE</h1>
+                <p class="hero-subtitle">
+                    日本刀剑关联神社与寺庙迅速检索数据库。收录名刀奉纳地、寄藏博物馆、锻造关联迹地与御朱印授与点。
+                </p>
+            </div>
+
+            <!-- Stylized Top Right List inspired by image reference -->
+            <ul class="hero-right-list">
+                <li class="highlight">01. KYOTO / 京都府</li>
+                <li>02. OSAKA / 大阪府</li>
+                <li>03. HYOGO / 兵庫県</li>
+                <li>04. AICHI / 愛知県</li>
+                <li>05. MIE / 三重県</li>
+                <li>06. TOKYO / 東京都</li>
+                <li>07. ISHIKAWA / 石川県</li>
+                <li>08. NAGANO / 長野県</li>
+                <li>09. YAMAGATA / 山形県</li>
+            </ul>
+        </div>
+
+        <div style="font-size: 0.75rem; letter-spacing: 2px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;">
+            <span>SELECT LOCATION TO LEARN MORE</span>
+            <span>[ QUICK DATABASE 2026 ]</span>
+        </div>
+    </header>
+
+    <!-- SEARCH & FILTERS -->
+    <div class="search-container">
+        <div class="search-box-wrapper">
+            <div class="search-input-group">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="输入刀剑名称 (如: 鹤丸国永、三日月宗近)、神社寺庙名或地区...">
+            </div>
+        </div>
+
+        <div class="filter-tags-title">
+            <i class="fa-solid fa-location-dot"></i> 按地区筛选 / FILTER BY PREFECTURE:
+        </div>
+        <div class="filter-pills" id="regionPills">
+            <div class="pill active" data-region="ALL">全部地区</div>
+            <div class="pill" data-region="京都府">京都府</div>
+            <div class="pill" data-region="大阪府">大阪府</div>
+            <div class="pill" data-region="兵庫県">兵庫県</div>
+            <div class="pill" data-region="愛知県">愛知県</div>
+            <div class="pill" data-region="三重県">三重県</div>
+            <div class="pill" data-region="東京都">東京都</div>
+            <div class="pill" data-region="石川県">石川県</div>
+            <div class="pill" data-region="長野県">長野県</div>
+            <div class="pill" data-region="山形県">山形県</div>
+        </div>
+
+        <div class="filter-tags-title" style="margin-top: 15px;">
+            <i class="fa-solid fa-spaghetti-monster-flying"></i> 热门刀剑快捷搜索 / POPULAR SWORDS:
+        </div>
+        <div class="filter-pills" id="swordPills">
+            <div class="pill" data-sword="三日月宗近">三日月宗近</div>
+            <div class="pill" data-sword="鹤丸国永">鹤丸国永</div>
+            <div class="pill" data-sword="髭切">髭切</div>
+            <div class="pill" data-sword="膝丸">膝丸</div>
+            <div class="pill" data-sword="骨喰藤四郎">骨喰藤四郎</div>
+            <div class="pill" data-sword="宗三左文字">宗三左文字</div>
+            <div class="pill" data-sword="药研藤四郎">药研藤四郎</div>
+            <div class="pill" data-sword="数珠丸恒次">数珠丸恒次</div>
+            <div class="pill" data-sword="大俱利伽罗">大俱利伽罗</div>
+            <div class="pill" data-sword="白山吉光">白山吉光</div>
+        </div>
+    </div>
+
+    <!-- MAIN DATA GRID SECTION -->
+    <div class="section-watermark-wrap">
+        <div class="watermark-bg">刀剣巡礼</div>
+
+        <div class="results-header">
+            <div class="results-count">
+                检索结果 <span id="countNum">0</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+                点击卡片可查看详细由来与参拜时间
+            </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+            <!-- Dynamic Cards Generated by JS -->
+        </div>
+    </div>
+
+    <!-- DARK FOOTER SECTION (Reference Image Style) -->
+    <footer>
+        <div class="footer-bg-kanji">コンタクト</div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>刀剣聖地巡礼名录</h2>
+                <p>收录全国刀剑关联神社、寺庙及寄藏博物馆信息。方便刀剑爱好者、审神者与历史探访者进行行程规划与快速查询。</p>
+                <div class="footer-cta">
+                    <a href="#searchInput" class="red-circle-btn">
+                        <i class="fa-solid fa-arrow-up"></i> 返回顶部重新检索
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>主要地区 Quick Navigation</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="filterRegion('京都府')">京都府 (9处圣地)</a></li>
+                    <li><a href="javascript:void(0)" onclick="filterRegion('大阪府')">大阪府 (2处圣地)</a></li>
+                    <li><a href="javascript:void(0)" onclick="filterRegion('兵庫県')">兵庫県 (2处圣地)</a></li>
+                    <li><a href="javascript:void(0)" onclick="filterRegion('石川県')">石川県 (3处圣地)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>数据与指南 Information</h4>
+                <ul>
+                    <li><span>收录总地点：22 处</span></li>
+                    <li><span>覆盖都道府县：9 个</span></li>
+                    <li><span>名刀/刀工支持：40+ 尊</span></li>
+                    <li><span>最后数据更新：2026</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 KATANA SHRINE DIRECTORY. ALL RIGHTS RESERVED.</div>
+            <div>DESIGNED IN JAPANESE MINIMALIST AESTHETIC</div>
+        </div>
+    </footer>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-card">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <div class="card-region-tag" id="modalRegion">地区范围</div>
+            <h2 class="modal-title" id="modalTitle">神社名称</h2>
+            <div class="modal-meta" id="modalSwords">相关刀剑</div>
+
+            <div class="modal-section">
+                <div class="modal-section-title"><i class="fa-solid fa-location-dot"></i> 地址与联系方式</div>
+                <p id="modalAddressInfo">地址信息...</p>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title"><i class="fa-regular fa-clock"></i> 受付时间与门票</div>
+                <p id="modalTimeInfo">时间与门票信息...</p>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title"><i class="fa-solid fa-book-bookmark"></i> 详细备注与历史由来</div>
+                <p id="modalNotes">详细历史与传记...</p>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 10px;">
+                <a id="modalMapBtn" href="#" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-map-location-dot"></i> 打开 Google 地图导航
+                </a>
+                <a id="modalWebBtn" href="#" target="_blank" class="btn btn-outline">
+                    <i class="fa-solid fa-globe"></i> 访问官方网站
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & EMBEDDED EXCEL DATA -->
+    <script>
+        // Data parsed from Excel: 刀剑相关地址名录(1).xlsx
+        const shrineData = [
+            {
+                "id": 1,
+                "name": "藤森神社",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "鹤丸国永",
+                "zip": "〒612-0864",
+                "address": "京都市伏見区深草鳥居崎町609",
+                "tel": "075-641-1045",
+                "fax": "075-642-6231",
+                "url": "http://www.fujinomorijinjya.or.jp/",
+                "hours": "9:00～17:00",
+                "ticket": "-",
+                "notes": "鶴丸国永曾奉纳于此，现为宫内厅藏。"
+            },
+            {
+                "id": 2,
+                "name": "豊国神社",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "骨喰藤四郎",
+                "zip": "〒605-0931",
+                "address": "京都市東山区大和大路正面茶屋町",
+                "tel": "075-561-3802",
+                "fax": "-",
+                "url": "https://toyokuni-kyoto.jp/",
+                "hours": "9:00〜16:30",
+                "ticket": "-",
+                "notes": "骨喰藤四郎奉纳于此、寄藏于京都国立博物館。"
+            },
+            {
+                "id": 3,
+                "name": "粟田神社\n鍛冶神社\n合槌稻荷神社",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "三日月宗近、一期一振、小狐丸",
+                "zip": "〒605-0051",
+                "address": "京都市東山区粟田口鍛冶町1",
+                "tel": "075-551-3154",
+                "fax": "-",
+                "url": "http://awatajinja.jp/",
+                "hours": "8:30～17:00",
+                "ticket": "-",
+                "notes": "鍛冶神社（本社末社）粟田口の刀工、三条小鍛冶宗近・粟田口藤四郎吉光与作金者祖天目一箇神。\n一期一振为宫内厅藏，三日月宗近为東京国立博物館藏。\n合槌稻荷神社（由绪）一条院下令铸造守护名刀，三条宗近祈祷后童子「合槌」现身协助，铸成名刀并刻「小鍛冶宗近」与「小狐」，命名「小狐丸」。"
+            },
+            {
+                "id": 4,
+                "name": "建勲神社",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "宗三左文字、药研藤四郎、压切长谷部、不动行光、实休光忠",
+                "zip": "〒603-8227",
+                "address": "京都市北区紫野北舟岡町49",
+                "tel": "075-451-0170",
+                "fax": "-",
+                "url": "https://kenkun-jinja.org/",
+                "hours": "9:00〜17:00",
+                "ticket": "-",
+                "notes": "宗三左文字奉纳于此、寄藏于京都国立博物館。\n織田信長公相关神社。"
+            },
+            {
+                "id": 5,
+                "name": "大本山 本能寺",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "药研藤四郎、实休光忠",
+                "zip": "〒604-8091",
+                "address": "京都市中京区寺町通御池下ル下本能寺前町522",
+                "tel": "075-231-5335",
+                "fax": "-",
+                "url": "http://www.kyoto-honnouji.jp/",
+                "hours": "本能寺寺務所：9：00～17：00",
+                "ticket": "-",
+                "notes": "薬研藤四郎復元、実休光忠復元。"
+            },
+            {
+                "id": 6,
+                "name": "北野天満宮",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "髭切（鬼切丸）",
+                "zip": "〒602-8386",
+                "address": "京都市上京区馬喰町 北野天満宮",
+                "tel": "075-461-0005",
+                "fax": "075-461-6556",
+                "url": "https://kitanotenmangu.or.jp/",
+                "hours": "授与所：9：00〜16：30",
+                "ticket": "宝物殿门票：1000円",
+                "notes": "重要文化财 髭切（鬼切丸）所藏地。"
+            },
+            {
+                "id": 7,
+                "name": "大覚寺",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "膝丸",
+                "zip": "〒616-8411",
+                "address": "京都市右京区嵯峨大沢町4",
+                "tel": "075-871-0071",
+                "fax": "-",
+                "url": "https://www.daikakuji.or.jp/",
+                "hours": "9:00〜17:00",
+                "ticket": "-",
+                "notes": "膝丸（薄绿）所藏地。"
+            },
+            {
+                "id": 8,
+                "name": "長円寺",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "加州清光、大和守安定、一文字则宗、和泉守兼定、堀川国广、长曾祢虎彻、孙六兼元",
+                "zip": "-",
+                "address": "京都市伏見区淀新町681",
+                "tel": "075-631-3113",
+                "fax": "-",
+                "url": "https://chouenji.2-d.jp/",
+                "hours": "参拜月份：4月～7月末·10月～1月末 (10:00～17:00)",
+                "ticket": "-",
+                "notes": "新選組关联寺院。"
+            },
+            {
+                "id": 9,
+                "name": "京都国立博物館",
+                "region": "京都府",
+                "city": "京都市",
+                "swords": "骨喰藤四郎、宗三左文字、秋田藤四郎、陸奥守吉行、笹貫、桑名江",
+                "zip": "〒605-0931",
+                "address": "京都市東山区茶屋町527",
+                "tel": "075-525-2473",
+                "fax": "-",
+                "url": "https://www.kyohaku.go.jp/zh-s/",
+                "hours": "9:30〜17:00",
+                "ticket": "依照特展而定",
+                "notes": "骨喰藤四郎、宗三左文字寄藏；秋田藤四郎、陸奥守吉行、笹貫、桑名江现藏地。\n休館日：月曜日（祝日・休日の場合は開館、翌火曜日休館）／年末年始。"
+            },
+            {
+                "id": 10,
+                "name": "相槌神社",
+                "region": "京都府",
+                "city": "八幡市",
+                "swords": "髭切、膝丸",
+                "zip": "-",
+                "address": "京都府八幡市平谷10",
+                "tel": "-",
+                "fax": "-",
+                "url": "https://aitsuchi-jinja.or.jp/",
+                "hours": "授予处1日授与髭切，15日授与膝丸",
+                "ticket": "-",
+                "notes": "髭切·膝丸锻造地舞台。\n春日神社（授予处）住所：京都府八幡市八幡西島1。"
+            },
+            {
+                "id": 11,
+                "name": "和宗総本山 四天王寺",
+                "region": "大阪府",
+                "city": "大阪市",
+                "swords": "丙子椒林剑、七星剑",
+                "zip": "〒543-0051",
+                "address": "大阪市天王寺区四天王寺1丁目11番18号",
+                "tel": "06-6771-0066",
+                "fax": "-",
+                "url": "https://shitennoji.movo.jp/",
+                "hours": "8:30〜16:30",
+                "ticket": "-",
+                "notes": "七星剣、丙子椒林剣奉纳于此（寄藏于東京国立博物馆）。\n納経所授与刀剑御朱印，南授与所授与七星剑御守。"
+            },
+            {
+                "id": 12,
+                "name": "石切劔箭神社",
+                "region": "大阪府",
+                "city": "東大阪市",
+                "swords": "石切丸、小狐丸（量产刀）、小乌丸（复制品）",
+                "zip": "〒579-8011",
+                "address": "大阪府東大阪市東石切町１丁目１−１",
+                "tel": "072-982-3621",
+                "fax": "072-981-3070",
+                "url": "https://www.ishikiri.or.jp/",
+                "hours": "朱印 9:00～11:30、13:00～15:30",
+                "ticket": "-",
+                "notes": "石切丸所藏地、小狐丸（量产刀）藏地。\n宝物館：每年春季大祭（4月15-16日）与秋季大祭（10月21-22日）一般公开。"
+            },
+            {
+                "id": 13,
+                "name": "尼崎大本山 本興寺",
+                "region": "兵庫県",
+                "city": "尼崎市",
+                "swords": "数珠丸恒次",
+                "zip": "〒660-0093",
+                "address": "兵庫県尼崎市開明町3丁目13番地",
+                "tel": "06-6411-3271",
+                "fax": "-",
+                "url": "http://www.hokkeshu.or.jp/honzan/honkoji.html",
+                "hours": "9:00〜16:00",
+                "ticket": "-",
+                "notes": "天下五剑之一·重要文化财《数珠丸恒次》所藏地。"
+            },
+            {
+                "id": 14,
+                "name": "源家祖廟 多田神社",
+                "region": "兵庫県",
+                "city": "川西市",
+                "swords": "髭切（鬼切）",
+                "zip": "〒666-0127",
+                "address": "兵庫県川西市多田院多田所町1-1",
+                "tel": "072-793-0001",
+                "fax": "-",
+                "url": "https://tadajinjya.or.jp/",
+                "hours": "9:00〜17:00",
+                "ticket": "-",
+                "notes": "清和源氏 源赖光公相关。宝物馆藏髭切（鬼切）。"
+            },
+            {
+                "id": 15,
+                "name": "熱田神宮",
+                "region": "愛知県",
+                "city": "名古屋市",
+                "swords": "太郎太刀、次郎太刀",
+                "zip": "〒456-8585",
+                "address": "愛知県名古屋市熱田区神宮1-1-1",
+                "tel": "052-671-4151",
+                "fax": "052-681-0538",
+                "url": "https://www.atsutajingu.or.jp/jingu/",
+                "hours": "草薙館 9:00～16:30",
+                "ticket": "草薙館门票",
+                "notes": "太郎太刀、次郎太刀奉纳于此，【剣の宝庫 草薙館】展示。"
+            },
+            {
+                "id": 16,
+                "name": "桑名宗社（春日神社）",
+                "region": "三重県",
+                "city": "桑名市",
+                "swords": "千子村正",
+                "zip": "〒511-0023",
+                "address": "三重県桑名市本町46",
+                "tel": "0594-22-1913",
+                "fax": "-",
+                "url": "https://www.kuwanasousha.org/",
+                "hours": "9:00〜17:00",
+                "ticket": "-",
+                "notes": "村正刀派之地，桑名宗社。"
+            },
+            {
+                "id": 17,
+                "name": "山王 日枝神社",
+                "region": "東京都",
+                "city": "千代田区",
+                "swords": "一文字则宗",
+                "zip": "〒100-0014",
+                "address": "東京都千代田区永田町2丁目10番5号",
+                "tel": "03-3581-2471",
+                "fax": "03-3581-2077",
+                "url": "https://www.hiejinja.net/",
+                "hours": "宝物殿 9:00～16:00",
+                "ticket": "-",
+                "notes": "国宝 一文字则宗原型所藏地（通常于12月～1月・6月～7月公开）。"
+            },
+            {
+                "id": 18,
+                "name": "白山比咩神社",
+                "region": "石川県",
+                "city": "白山市",
+                "swords": "白山吉光",
+                "zip": "〒920-2114",
+                "address": "石川県白山市三宮町ニ105-1",
+                "tel": "(076)272-0680",
+                "fax": "(076)273-0933",
+                "url": "https://www.shirayama.or.jp/index.html",
+                "hours": "9:00〜16:00",
+                "ticket": "-",
+                "notes": "国宝 白山吉光奉纳于此（现寄藏于石川県立美術館）。"
+            },
+            {
+                "id": 19,
+                "name": "石川県立美術館",
+                "region": "石川県",
+                "city": "金沢市",
+                "swords": "白山吉光",
+                "zip": "〒920-0963",
+                "address": "石川県金沢市出羽町2-1",
+                "tel": "076-231-7580",
+                "fax": "-",
+                "url": "https://www.ishibi.pref.ishikawa.jp/",
+                "hours": "9:30～18:00",
+                "ticket": "依照常设/特展",
+                "notes": "国宝 白山吉光寄藏地。"
+            },
+            {
+                "id": 20,
+                "name": "高野山真言宗 別格本山 倶利迦羅不動寺",
+                "region": "石川県",
+                "city": "河北郡",
+                "swords": "大俱利伽罗",
+                "zip": "〒929-0413",
+                "address": "石川県河北郡津幡町倶利伽羅リ-2",
+                "tel": "076-288-1451",
+                "fax": "076-288-0310",
+                "url": "https://www.kurikara.or.jp/",
+                "hours": "堂内参拝 9:00～17:00",
+                "ticket": "-",
+                "notes": "不动明王不动尊，大俱利伽罗龙王信仰关联寺院。"
+            },
+            {
+                "id": 21,
+                "name": "白鳥神社 信州海野宿",
+                "region": "長野県",
+                "city": "東御市",
+                "swords": "源清麿",
+                "zip": "〒389-0518",
+                "address": "長野県東御市本海野1116",
+                "tel": "0268-62-1949",
+                "fax": "-",
+                "url": "http://isawadai.com/shiratori/",
+                "hours": "自由参拜",
+                "ticket": "-",
+                "notes": "幕末名工 源清麿 关联白鸟神社。"
+            },
+            {
+                "id": 22,
+                "name": "烏帽子山八幡宮",
+                "region": "山形県",
+                "city": "南陽市",
+                "swords": "水心子正秀",
+                "zip": "〒999-2211",
+                "address": "山形県南陽市赤湯1415",
+                "tel": "0238-43-2444",
+                "fax": "0238-40-3561",
+                "url": "https://www.ne.jp/asahi/eboshiyama/hachimangu/",
+                "hours": "9:00〜17:00",
+                "ticket": "-",
+                "notes": "新々刀之祖 水心子正秀 关联神社。"
+            }
+        ];
+
+        let currentRegion = 'ALL';
+        let currentSword = '';
+
+        // RENDER CARDS
+        function renderCards(data) {
+            const container = document.getElementById('cardsGrid');
+            const countNum = document.getElementById('countNum');
+            container.innerHTML = '';
+            countNum.innerText = data.length;
+
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted);">
+                        <i class="fa-solid fa-wind" style="font-size: 3rem; margin-bottom: 1rem; color: var(--vermilion);">
+                        </i><br>未找到符合条件的刀剑神社，请尝试重新输入搜索词。
+                    </div>`;
+                return;
+            }
+
+            data.forEach((item, index) => {
+                const swordsArray = item.swords.split('、');
+                const swordBadges = swordsArray.map(s => `<span class="sword-badge">${s}</span>`).join('');
+                const numFormatted = String(index + 1).padStart(2, '0');
+
+                const cardHTML = `
+                    <div class="shrine-card">
+                        <div class="card-number-badge">${numFormatted}</div>
+                        <div class="card-region-tag">${item.region} · ${item.city}</div>
+                        <h3 class="card-title">${item.name}</h3>
+                        <div class="sword-tags-wrapper">
+                            ${swordBadges}
+                        </div>
+                        <ul class="card-info-list">
+                            <li><i class="fa-solid fa-location-dot"></i> <span>${item.address}</span></li>
+                            <li><i class="fa-solid fa-phone"></i> <span>TEL: ${item.tel}</span></li>
+                            <li><i class="fa-regular fa-clock"></i> <span>${item.hours}</span></li>
+                        </ul>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="openModal(${item.id})">
+                                <i class="fa-solid fa-eye"></i> 查看详情
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ' ' + item.address)}" target="_blank" class="btn btn-outline" title="Google地图导航">
+                                <i class="fa-solid fa-compass"></i>
+                            </a>
+                            <a href="${item.url}" target="_blank" class="btn btn-outline" title="官方网站">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        // FILTER LOGIC
+        function filterData() {
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            const filtered = shrineData.filter(item => {
+                const matchRegion = (currentRegion === 'ALL') || (item.region === currentRegion);
+                const matchSwordPill = !currentSword || item.swords.includes(currentSword);
+                const matchKeyword = !keyword || 
+                    item.name.toLowerCase().includes(keyword) ||
+                    item.swords.toLowerCase().includes(keyword) ||
+                    item.address.toLowerCase().includes(keyword) ||
+                    item.notes.toLowerCase().includes(keyword);
+
+                return matchRegion && matchSwordPill && matchKeyword;
+            });
+
+            renderCards(filtered);
+        }
+
+        function filterRegion(regionName) {
+            currentRegion = regionName;
+            document.querySelectorAll('#regionPills .pill').forEach(pill => {
+                if (pill.dataset.region === regionName) {
+                    pill.classList.add('active');
+                } else {
+                    pill.classList.remove('active');
+                }
+            });
+            filterData();
+        }
+
+        // EVENT LISTENERS
+        document.getElementById('searchInput').addEventListener('input', filterData);
+
+        document.querySelectorAll('#regionPills .pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterRegion(pill.dataset.region);
+            });
+        });
+
+        document.querySelectorAll('#swordPills .pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                if (pill.classList.contains('active')) {
+                    pill.classList.remove('active');
+                    currentSword = '';
+                } else {
+                    document.querySelectorAll('#swordPills .pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentSword = pill.dataset.sword;
+                }
+                filterData();
+            });
+        });
+
+        // MODAL LOGIC
+        const modal = document.getElementById('detailModal');
+        const closeBtn = document.getElementById('modalCloseBtn');
+
+        function openModal(id) {
+            const item = shrineData.find(d => d.id === id);
+            if (!item) return;
+
+            document.getElementById('modalRegion').innerText = `${item.region} / ${item.city}`;
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalSwords').innerText = `🗡️ 相关刀剑：${item.swords}`;
+            document.getElementById('modalAddressInfo').innerText = `邮编：${item.zip}\n地址：${item.address}\n电话：${item.tel} ${item.fax !== '-' ? ' | FAX: ' + item.fax : ''}`;
+            document.getElementById('modalTimeInfo').innerText = `受付/开放时间：${item.hours}\n门票/参拜费：${item.ticket}`;
+            document.getElementById('modalNotes').innerText = item.notes;
+
+            document.getElementById('modalMapBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ' ' + item.address)}`;
+            document.getElementById('modalWebBtn').href = item.url;
+
+            modal.classList.add('active');
+        }
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // INIT RENDER
+        renderCards(shrineData);
+    </script>
+</body>
+</html>
